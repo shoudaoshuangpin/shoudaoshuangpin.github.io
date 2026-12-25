@@ -763,26 +763,66 @@ main:focus {
 }
 
 .hero h1 em {
-    position: relative;
-    display: inline-block;
-    color: var(--accent);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .16em;
+    row-gap: .12em;
+    margin-top: 4px;
+    color: var(--ink-strong);
     font-size: .72em;
     font-style: normal;
+    font-weight: 600;
     line-height: 1.28;
     letter-spacing: -.01em;
+}
+
+.hero-em-lead {
     white-space: nowrap;
 }
 
-.hero h1 em::after {
-    content: "";
-    position: absolute;
-    left: 2%;
-    right: 2%;
-    bottom: .06em;
-    height: .055em;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: .28;
+/* 强调短语：玻璃胶囊托底 + 流动渐变字（替代原来的下划线） */
+.hero-em-chip {
+    display: inline-block;
+    padding: .04em .28em .13em;
+    border-radius: .34em;
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        color-mix(in srgb, var(--example) 17%, transparent));
+    box-shadow:
+        inset 0 0 0 1.2px color-mix(in srgb, var(--accent) 30%, transparent),
+        inset 0 1.5px 0 rgba(255, 255, 255, .9),
+        0 12px 20px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+    white-space: nowrap;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+[data-theme="dark"] .hero-em-chip {
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--accent) 26%, transparent),
+        color-mix(in srgb, var(--example) 20%, transparent));
+    box-shadow:
+        inset 0 0 0 1.2px color-mix(in srgb, var(--accent) 36%, transparent),
+        inset 0 1.5px 0 rgba(255, 255, 255, .24),
+        0 14px 24px -16px rgba(0, 0, 0, .7);
+}
+
+.hero-em-hi {
+    display: inline-block;
+    font-weight: 600;
+    background: linear-gradient(100deg, var(--accent-strong), color-mix(in srgb, var(--example) 88%, var(--accent)) 96%);
+    background-size: 220% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-em-hi {
+        animation: titleFlow 9s linear infinite;
+    }
 }
 
 .hero-lead {
@@ -3082,6 +3122,859 @@ dialog::backdrop {
 }
 
 /* ============================================================
+   个性选择 · 首文双拼 / 首仓双拼
+   ============================================================ */
+
+.pick-scheme--wen {
+    --pick-accent: var(--accent);
+    --pick-accent-strong: var(--accent-strong);
+    --pick-accent-soft: var(--accent-soft);
+    --pick-accent-softer: var(--accent-softer);
+    --pick-accent-ink: var(--accent-ink);
+}
+
+.pick-scheme--cang {
+    --pick-accent: #b4691f;
+    --pick-accent-strong: #8a4c10;
+    --pick-accent-soft: #f8e9d2;
+    --pick-accent-softer: #fcf4e7;
+    --pick-accent-ink: #ffffff;
+}
+
+[data-theme="dark"] .pick-scheme--cang {
+    --pick-accent: #e2ab62;
+    --pick-accent-strong: #f0c184;
+    --pick-accent-soft: #3b2a14;
+    --pick-accent-softer: #241b0f;
+    --pick-accent-ink: #21160a;
+}
+
+.pick-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pick-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background:
+        radial-gradient(360px 180px at 100% 0%, color-mix(in srgb, var(--pick-accent) 13%, transparent), transparent 70%),
+        linear-gradient(145deg, var(--surface-raised), var(--surface));
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform .28s var(--ease-out), box-shadow .28s, border-color .28s;
+}
+
+.pick-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pick-accent), color-mix(in srgb, var(--pick-accent) 15%, transparent));
+}
+
+.pick-card:hover {
+    border-color: color-mix(in srgb, var(--pick-accent) 42%, var(--line));
+    box-shadow: var(--shadow-md), 0 0 26px -12px color-mix(in srgb, var(--pick-accent) 50%, transparent);
+    transform: translateY(-3px);
+}
+
+.pick-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pick-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--pick-accent-soft);
+    color: var(--pick-accent-strong);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    white-space: nowrap;
+}
+
+.pick-no {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    white-space: nowrap;
+}
+
+.pick-card h3 {
+    margin-top: 15px;
+    color: var(--ink-strong);
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.05rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .02em;
+}
+
+.pick-tagline {
+    margin-top: 6px;
+    color: var(--pick-accent-strong);
+    font-family: var(--font-serif);
+    font-size: .97rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: .04em;
+}
+
+.pick-keynums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 19px 0 0;
+    padding: 0;
+}
+
+.pick-keynums > div {
+    min-width: 0;
+    padding: 11px 11px 10px;
+    border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+}
+
+.pick-keynums > div.is-highlight {
+    border-color: color-mix(in srgb, var(--pick-accent) 34%, var(--line));
+    background: var(--pick-accent-softer);
+}
+
+.pick-keynums dt {
+    color: var(--ink-3);
+    font-size: .67rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    line-height: 1.4;
+}
+
+.pick-keynums dd {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.pick-keynums dd strong {
+    color: var(--ink-strong);
+    font-size: clamp(1.42rem, 2.5vw, 1.78rem);
+    font-weight: 650;
+    letter-spacing: -.03em;
+}
+
+.pick-keynums .is-highlight dd strong {
+    color: var(--pick-accent-strong);
+}
+
+.pick-keynums dd span,
+.pick-keynums dd small {
+    color: var(--ink-3);
+    font-size: .68rem;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.pick-jump {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    margin-top: 17px;
+    padding: 9px 14px;
+    border: 1px solid color-mix(in srgb, var(--pick-accent) 34%, var(--line));
+    border-radius: 10px;
+    background: var(--surface-raised);
+    color: var(--pick-accent-strong);
+    font-size: .8rem;
+    font-weight: 650;
+    line-height: 1.2;
+    transition: background .18s, border-color .18s, transform .18s var(--ease-out);
+}
+
+.pick-jump .icon {
+    transform: rotate(90deg);
+    transition: transform .2s var(--ease-out);
+}
+
+.pick-jump:hover {
+    border-color: var(--pick-accent);
+    background: var(--pick-accent-softer);
+    transform: translateY(-1px);
+}
+
+.pick-jump:hover .icon {
+    transform: rotate(90deg) translateX(3px);
+}
+
+.pick-details {
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+    margin-top: 46px;
+}
+
+.pick-scheme {
+    scroll-margin-top: calc(var(--header-height) + 18px);
+}
+
+.pick-scheme .kicker {
+    background: linear-gradient(100deg, var(--pick-accent-strong), color-mix(in srgb, var(--pick-accent) 62%, var(--example)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.pick-scheme .kicker::before {
+    background: var(--pick-accent);
+}
+
+.pick-scheme-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.pick-scheme-head h3 {
+    margin-top: 9px;
+    color: var(--ink-strong);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .01em;
+}
+
+.pick-scheme-head .pick-tagline {
+    margin-top: 7px;
+    font-size: 1rem;
+}
+
+.pick-scheme-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+    flex: none;
+    padding-bottom: 4px;
+}
+
+.pick-map-panel {
+    padding: 25px 25px 19px;
+}
+
+.pick-map-panel .panel-head {
+    flex-wrap: wrap;
+}
+
+.pick-ink-initial {
+    color: var(--initial);
+    font-weight: 650;
+}
+
+.pick-ink-final {
+    color: var(--final);
+    font-weight: 650;
+}
+
+.pk-shell {
+    padding: 20px 14px 18px;
+}
+
+.pk-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-width: 100%;
+    margin: 0 auto;
+}
+
+.pk-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pk-key {
+    --pk-bg-1: var(--key-bg);
+    --pk-bg-2: var(--key-bg-2);
+    --pk-line: var(--line);
+    --pk-edge: var(--key-edge);
+    --pk-final-ink: var(--final);
+    --pk-initial-ink: var(--initial);
+    --pk-freq-ink: var(--ink-2);
+    position: relative;
+    flex: none;
+    width: 70px;
+    height: 86px;
+    padding: 24px 4px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--pk-line);
+    border-radius: 11px;
+    background: linear-gradient(180deg, var(--pk-bg-1), var(--pk-bg-2));
+    box-shadow: 0 2px 0 var(--pk-edge), 0 6px 12px -8px rgba(40, 36, 26, .35);
+    user-select: none;
+    transition: transform .16s var(--ease-out), box-shadow .16s, border-color .16s;
+}
+
+/* 击键频率热力：冷键保持纸白，高频键逐级升温（1 微暖 → 4 最热） */
+.pk-key[data-heat="1"] {
+    --pk-bg-1: #fff8ea;
+    --pk-bg-2: #faeed7;
+    --pk-line: #eee0c3;
+    --pk-edge: #ddd0b6;
+}
+
+.pk-key[data-heat="2"] {
+    --pk-bg-1: #fdefd3;
+    --pk-bg-2: #f9dfb4;
+    --pk-line: #e9cf9e;
+    --pk-edge: #d8bc88;
+    --pk-final-ink: #1f68d4;
+}
+
+.pk-key[data-heat="3"] {
+    --pk-bg-1: #fbe4ba;
+    --pk-bg-2: #f5cf92;
+    --pk-line: #e0b678;
+    --pk-edge: #cfa35f;
+    --pk-final-ink: #1c5bbd;
+    --pk-initial-ink: #6a2fab;
+    --pk-freq-ink: #6a4a1c;
+}
+
+.pk-key[data-heat="4"] {
+    --pk-bg-1: #f9d9a0;
+    --pk-bg-2: #f2bd70;
+    --pk-line: #d9a257;
+    --pk-edge: #c48c3f;
+    --pk-final-ink: #12479c;
+    --pk-initial-ink: #571fa5;
+    --pk-freq-ink: #5a3a10;
+}
+
+[data-theme="dark"] .pk-key[data-heat="1"] {
+    --pk-bg-1: #2a281c;
+    --pk-bg-2: #242218;
+    --pk-line: #3b3522;
+    --pk-edge: #090a07;
+}
+
+[data-theme="dark"] .pk-key[data-heat="2"] {
+    --pk-bg-1: #352d1b;
+    --pk-bg-2: #2d2617;
+    --pk-line: #4a3b1f;
+    --pk-edge: #090a07;
+}
+
+[data-theme="dark"] .pk-key[data-heat="3"] {
+    --pk-bg-1: #43351b;
+    --pk-bg-2: #392d17;
+    --pk-line: #5c4620;
+    --pk-edge: #090a07;
+    --pk-final-ink: #79b2ff;
+    --pk-initial-ink: #d0a2ff;
+    --pk-freq-ink: #d8b98a;
+}
+
+[data-theme="dark"] .pk-key[data-heat="4"] {
+    --pk-bg-1: #523f1c;
+    --pk-bg-2: #463517;
+    --pk-line: #70541f;
+    --pk-edge: #090a07;
+    --pk-final-ink: #8fc0ff;
+    --pk-initial-ink: #dab4ff;
+    --pk-freq-ink: #e6c692;
+}
+
+@media (hover: hover) {
+    .pk-key:hover {
+        border-color: color-mix(in srgb, var(--pick-accent) 46%, var(--pk-line));
+        box-shadow: 0 2px 0 var(--pk-edge), 0 12px 22px -12px rgba(20, 35, 28, .5);
+        transform: translateY(-2px);
+    }
+}
+
+.pk-letter {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: .03em;
+}
+
+.pk-initial {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    color: var(--pk-initial-ink);
+    font-size: .84rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.pk-finals {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: var(--pk-final-ink);
+    font-family: var(--font-mono);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+}
+
+.pk-finals span {
+    white-space: nowrap;
+}
+
+.pk-freq {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    color: var(--pk-freq-ink);
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    font-weight: 550;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    opacity: .88;
+}
+
+.pk-key[data-heat="3"] .pk-freq,
+.pk-key[data-heat="4"] .pk-freq {
+    opacity: 1;
+}
+
+.pk-scroll-hint {
+    display: none;
+    margin-top: 10px;
+    color: var(--ink-3);
+    font-size: .72rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.legend i.pick-legend-heat {
+    width: 20px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #efe8da, #f6d79f 38%, #f2bd70 68%, #e09a45);
+}
+
+[data-theme="dark"] .legend i.pick-legend-heat {
+    background: linear-gradient(90deg, #2a281c, #4a381c 42%, #6b4f1e 72%, #a2762c);
+}
+
+.pick-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    gap: 16px;
+    margin-top: 16px;
+    align-items: stretch;
+}
+
+.pick-zero-panel,
+.pick-metric-panel {
+    padding: 24px 26px;
+}
+
+.pick-zero-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 18px;
+}
+
+.pick-zero-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.pick-zero-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--pick-accent-soft);
+    color: var(--pick-accent-strong);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.pick-zero-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pick-zero-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 6px 5px 8px;
+    border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+}
+
+.pick-zero-pinyin {
+    min-width: 1.4em;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: .84rem;
+    font-weight: 650;
+    line-height: 1;
+    text-align: left;
+}
+
+.pick-zero-code {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.pick-zero-code kbd {
+    min-width: 19px;
+    height: 21px;
+    padding: 0 3px;
+    border-radius: 5px;
+    font-size: .65rem;
+    font-weight: 650;
+}
+
+@media (max-width: 760px) {
+    .pick-zero-groups {
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .pick-zero-row {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .pick-zero-label {
+        height: 26px;
+        border-radius: 8px;
+        font-size: .66rem;
+    }
+
+    .pick-zero-items {
+        gap: 4px;
+    }
+
+    .pick-zero-item {
+        gap: 4px;
+        padding: 4px 4px 4px 6px;
+        border-radius: 9px;
+    }
+
+    .pick-zero-pinyin {
+        font-size: .75rem;
+    }
+
+    .pick-zero-code kbd {
+        min-width: 16px;
+        height: 19px;
+        padding: 0 2px;
+        font-size: .6rem;
+    }
+}
+
+.pick-metric-hero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.pick-metric-hero > div {
+    min-width: 0;
+    padding: 11px 12px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--surface-muted);
+}
+
+.pick-metric-hero > div.is-highlight {
+    border-color: color-mix(in srgb, var(--pick-accent) 36%, var(--line));
+    background: var(--pick-accent-softer);
+}
+
+.pick-metric-hero dt {
+    color: var(--ink-3);
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    line-height: 1.4;
+}
+
+.pick-metric-hero dd {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 5px 0 0;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.pick-metric-hero dd strong {
+    color: var(--ink-strong);
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -.02em;
+}
+
+.pick-metric-hero .is-highlight dd strong {
+    color: var(--pick-accent-strong);
+}
+
+.pick-metric-hero dd span,
+.pick-metric-hero dd small {
+    color: var(--ink-3);
+    font-size: .66rem;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.pick-breakdown {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.pick-break-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.pick-break-title {
+    color: var(--ink-3);
+    font-size: .68rem;
+    font-weight: 650;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+.pick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pick-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 5px 9px;
+    border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+    font-size: .69rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.pick-chip b {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: .71rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.pick-chip.is-on {
+    border-color: color-mix(in srgb, var(--pick-accent) 42%, var(--line));
+    background: var(--pick-accent-soft);
+    color: var(--pick-accent-strong);
+}
+
+.pick-chip.is-on b {
+    color: var(--pick-accent-strong);
+}
+
+@media (max-width: 1040px) {
+    .pk-key {
+        width: 64px;
+        height: 82px;
+    }
+}
+
+@media (max-width: 900px) {
+    .pick-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pick-lower {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pick-scheme-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .pick-scheme-tags {
+        justify-content: flex-start;
+        padding-bottom: 0;
+    }
+
+    .pk-scroll-hint {
+        display: block;
+    }
+}
+
+@media (max-width: 760px) {
+    .pick-map-panel {
+        padding: 20px 16px 14px;
+    }
+
+    .pick-zero-panel,
+    .pick-metric-panel {
+        padding: 20px 18px;
+    }
+
+    .pk-key {
+        width: 60px;
+        height: 78px;
+        padding: 22px 3px 17px;
+    }
+
+    .pk-letter {
+        top: 6px;
+        left: 6px;
+        font-size: .64rem;
+    }
+
+    .pk-initial {
+        top: 5px;
+        right: 6px;
+        font-size: .76rem;
+    }
+
+    .pk-finals {
+        font-size: .92rem;
+    }
+
+    .pk-freq {
+        bottom: 5px;
+        font-size: .55rem;
+    }
+
+    .pk-scroll-hint {
+        display: block;
+    }
+}
+
+@media (max-width: 560px) {
+    .pick-card {
+        padding: 21px 18px 18px;
+    }
+
+    .pick-keynums,
+    .pick-metric-hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .pick-keynums > div {
+        padding: 10px 9px 9px;
+    }
+
+    .pick-keynums dt {
+        font-size: .64rem;
+    }
+
+    .pick-keynums dd strong {
+        font-size: 1.32rem;
+    }
+
+    .pick-metric-hero > div {
+        padding: 9px 9px 8px;
+    }
+
+    .pick-metric-hero dt {
+        font-size: .62rem;
+    }
+
+    .pick-metric-hero dd strong {
+        font-size: 1.12rem;
+    }
+
+    .pick-keynums > div.is-highlight,
+    .pick-metric-hero > div.is-highlight {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .pick-keynums > div.is-highlight dd,
+    .pick-metric-hero > div.is-highlight dd {
+        margin-top: 0;
+    }
+
+    .pick-break-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .pk-key {
+        width: 56px;
+        height: 74px;
+    }
+}
+
+/* ============================================================
    响应式
    ============================================================ */
 
@@ -4088,7 +4981,6 @@ body::before {
 }
 
 /* 渐变标题文字 */
-.hero h1 em,
 .section-heading h2,
 .page-head h2,
 .panel-head h3 {
@@ -4097,11 +4989,6 @@ body::before {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-}
-
-.hero h1 em::after {
-    background: linear-gradient(90deg, var(--accent), var(--example));
-    opacity: .55;
 }
 
 /* 小标题标签：渐变文字 */
@@ -4255,11 +5142,7 @@ main,
     z-index: 1;
 }
 
-/* 动态渐变标题：hero 强调句流动起来 */
-.hero h1 em {
-    background-size: 220% 220%;
-    animation: titleFlow 9s linear infinite;
-}
+/* 动态渐变标题：hero 胶囊内的强调短语流动起来（动画定义见 .hero-em-hi） */
 @keyframes titleFlow {
     0%   { background-position: 0% 50%; }
     50%  { background-position: 100% 50%; }
@@ -4339,6 +5222,1127 @@ body.practice-focus main {
     body.practice-focus main { transition: filter .4s var(--ease-out); }
 }
 
+/* ============================================================
+   液态玻璃皮肤（仅视觉层：不改动任何内容、结构与交互）
+   ============================================================ */
+:root {
+    --lg-base-1: #e8f2fe;
+    --lg-base-2: #f5f1ea;
+    --lg-base-3: #e9f1fc;
+    --lg-bg: linear-gradient(180deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, 0) 32%), linear-gradient(135deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .24));
+    --lg-stroke: rgba(255, 255, 255, .72);
+    --lg-inset: inset 0 1px 1px rgba(255, 255, 255, .96), inset 0 -20px 30px -26px rgba(255, 255, 255, .85);
+    --lg-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 26px 60px -28px rgba(16, 42, 86, .42), 0 4px 14px rgba(16, 42, 86, .07);
+    --lg-chip-bg: linear-gradient(160deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .36));
+    --lg-chip-stroke: rgba(255, 255, 255, .7);
+    --lg-chip-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), 0 0 0 1px rgba(255, 255, 255, .28), 0 8px 18px -12px rgba(16, 42, 86, .42);
+    --lg-well: linear-gradient(160deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .1));
+    --lg-well-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px rgba(255, 255, 255, .36), inset 0 14px 30px -24px rgba(16, 42, 86, .3);
+    --lg-grid: rgba(16, 42, 86, .1);
+    --lg-blur: blur(24px) saturate(180%);
+}
+
+[data-theme="dark"] {
+    --lg-base-1: #050a15;
+    --lg-base-2: #0a1224;
+    --lg-base-3: #0a0f1e;
+    --lg-bg: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 32%), linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .045));
+    --lg-stroke: rgba(255, 255, 255, .26);
+    --lg-inset: inset 0 1px 1px rgba(255, 255, 255, .3), inset 0 -20px 30px -26px rgba(255, 255, 255, .1);
+    --lg-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 30px 70px -30px rgba(0, 0, 0, .8), 0 4px 16px rgba(0, 0, 0, .35);
+    --lg-chip-bg: linear-gradient(160deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05));
+    --lg-chip-stroke: rgba(255, 255, 255, .23);
+    --lg-chip-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 0 1px rgba(255, 255, 255, .08), 0 8px 18px -12px rgba(0, 0, 0, .7);
+    --lg-well: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+    --lg-well-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 14px 30px -24px rgba(0, 0, 0, .5);
+    --lg-grid: rgba(255, 255, 255, .1);
+    --lg-blur: blur(26px) saturate(175%);
+}
+
+/* 流动的彩色背景：让玻璃有东西可透 */
+body {
+    background: linear-gradient(160deg, var(--lg-base-1) 0%, var(--lg-base-2) 52%, var(--lg-base-3) 100%) fixed;
+}
+
+body::before {
+    background:
+        radial-gradient(44% 42% at 8% 4%, rgba(92, 180, 255, .7), transparent 68%),
+        radial-gradient(40% 40% at 94% 6%, rgba(255, 178, 104, .58), transparent 66%),
+        radial-gradient(48% 44% at 82% 72%, rgba(164, 128, 255, .5), transparent 70%),
+        radial-gradient(42% 40% at 10% 88%, rgba(84, 222, 196, .46), transparent 68%);
+    background-size: 150% 150%, 140% 140%, 160% 160%, 150% 150%;
+    background-repeat: no-repeat;
+}
+
+[data-theme="dark"] body::before {
+    background:
+        radial-gradient(44% 42% at 8% 4%, rgba(46, 111, 255, .5), transparent 68%),
+        radial-gradient(40% 40% at 94% 6%, rgba(255, 120, 60, .3), transparent 66%),
+        radial-gradient(48% 44% at 82% 72%, rgba(120, 80, 255, .38), transparent 70%),
+        radial-gradient(42% 40% at 10% 88%, rgba(20, 180, 150, .26), transparent 68%);
+    background-size: 150% 150%, 140% 140%, 160% 160%, 150% 150%;
+    background-repeat: no-repeat;
+}
+
+body.practice-focus main { filter: none; }
+
+/* 顶部：整条磨砂玻璃栏 */
+.site-header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .3));
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+    border-bottom: 1px solid rgba(255, 255, 255, .62);
+    box-shadow: 0 18px 40px -32px rgba(16, 42, 86, .55), inset 0 -1px 0 rgba(255, 255, 255, .4);
+}
+
+[data-theme="dark"] .site-header {
+    background: linear-gradient(180deg, rgba(16, 24, 38, .64), rgba(10, 16, 28, .42));
+    border-bottom-color: rgba(255, 255, 255, .14);
+    box-shadow: 0 18px 40px -30px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+
+.brand-mark {
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .88), transparent 44%),
+        linear-gradient(145deg, #5fc0ff, #2f7cff 52%, #8a5bff);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .82), 0 10px 20px -10px rgba(47, 124, 255, .8);
+}
+
+[data-theme="dark"] .brand-mark {
+    background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .7), transparent 44%),
+        linear-gradient(145deg, #3b7fe0, #1e52c8 52%, #5a3bd0);
+}
+
+.main-nav {
+    padding: 5px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .26));
+    border: 1px solid var(--lg-stroke);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 10px 22px -16px rgba(16, 42, 86, .45);
+}
+
+[data-theme="dark"] .main-nav {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 10px 22px -16px rgba(0, 0, 0, .7);
+}
+
+.nav-link[aria-current="page"] {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .58));
+    color: var(--accent-strong);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .6), 0 6px 14px -8px rgba(11, 107, 255, .45);
+}
+
+[data-theme="dark"] .nav-link[aria-current="page"] {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07));
+    color: var(--accent-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 0 0 1px rgba(255, 255, 255, .2), 0 6px 14px -8px rgba(0, 0, 0, .7);
+}
+
+.icon-btn {
+    border: 1px solid var(--lg-chip-stroke);
+    background: var(--lg-chip-bg);
+    box-shadow: var(--lg-chip-shadow);
+}
+
+.icon-btn:hover {
+    background: var(--lg-chip-bg);
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow: var(--lg-chip-shadow), 0 0 18px -6px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* 大块玻璃：面板 / 卡片 */
+.panel,
+.compare-card,
+.mode-card,
+.stat-card,
+.pick-card,
+.modal-card {
+    position: relative;
+    background: var(--lg-bg);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-stroke);
+    box-shadow: var(--lg-inset), var(--lg-shadow);
+}
+
+.panel,
+.mode-card,
+.stat-card { border-radius: 26px; }
+
+.compare-card,
+.pick-card { border-radius: 30px; }
+
+.modal-card { border-radius: 26px; }
+
+.stat-card.is-accent {
+    background:
+        radial-gradient(130% 120% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+        var(--lg-bg);
+}
+
+.mode-card::before { display: none; }
+
+.mode-card:hover {
+    background: var(--lg-bg);
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow: var(--lg-inset), var(--lg-shadow), 0 0 28px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.pick-card:hover {
+    background: var(--lg-bg);
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow: var(--lg-inset), var(--lg-shadow), 0 0 28px -10px color-mix(in srgb, var(--pick-accent) 55%, transparent);
+}
+
+@media (hover: hover) {
+    .panel:hover,
+    .compare-card:hover,
+    .stat-card:hover {
+        border-color: rgba(255, 255, 255, .92);
+        box-shadow: var(--lg-inset), var(--lg-shadow), 0 0 30px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+}
+
+[data-theme="dark"] .mode-card:hover,
+[data-theme="dark"] .pick-card:hover,
+[data-theme="dark"] .panel:hover,
+[data-theme="dark"] .compare-card:hover,
+[data-theme="dark"] .stat-card:hover {
+    border-color: rgba(255, 255, 255, .34);
+}
+
+/* 玻璃井：键盘托盘 / 提示区 */
+.keyboard-shell {
+    background: var(--lg-well);
+    border: 1px solid var(--lg-stroke);
+    border-radius: 22px;
+    box-shadow: var(--lg-well-shadow);
+}
+
+.key-inspector {
+    border-radius: 20px;
+}
+
+/* 键帽：透亮的小玻璃块 */
+.key {
+    border-radius: 15px;
+    border: 1px solid var(--lg-chip-stroke);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, 0) 48%),
+        var(--lg-chip-bg);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .96),
+        inset 0 -8px 12px -10px rgba(255, 255, 255, .6),
+        0 0 0 1px rgba(120, 150, 190, .12),
+        0 8px 16px -10px rgba(16, 42, 86, .42);
+}
+
+.pk-key {
+    border-radius: 16px;
+}
+
+/* 小玻璃件：芯片 / 零声母 / 指标块 / 按钮 */
+.special-item,
+.pick-zero-item,
+.pick-chip,
+.pick-keynums > div,
+.pick-metric-hero > div,
+.pick-jump,
+.btn-ghost {
+    border: 1px solid var(--lg-chip-stroke);
+    background: var(--lg-chip-bg);
+    box-shadow: var(--lg-chip-shadow);
+}
+
+.special-item:hover,
+.pick-zero-item:hover,
+.pick-jump:hover {
+    background: var(--lg-chip-bg);
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow: var(--lg-chip-shadow), 0 0 20px -8px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.pick-jump:hover {
+    border-color: color-mix(in srgb, var(--pick-accent) 45%, var(--lg-chip-stroke));
+    box-shadow: var(--lg-chip-shadow), 0 0 20px -8px color-mix(in srgb, var(--pick-accent) 55%, transparent);
+}
+
+.btn-ghost:hover {
+    background: var(--lg-chip-bg);
+    border-color: var(--lg-chip-stroke);
+    box-shadow: var(--lg-chip-shadow);
+}
+
+.btn {
+    border-radius: 999px;
+}
+
+.btn-primary {
+    background:
+        radial-gradient(120% 140% at 20% 0%, rgba(255, 255, 255, .55), transparent 45%),
+        linear-gradient(135deg, #3b8dff, #0b62f2 55%, #5c46ff);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .75),
+        inset 0 -8px 14px -10px rgba(255, 255, 255, .55),
+        0 14px 30px -14px rgba(11, 107, 255, .72),
+        0 2px 6px rgba(11, 107, 255, .25);
+}
+
+.btn-primary:hover {
+    background:
+        radial-gradient(120% 140% at 20% 0%, rgba(255, 255, 255, .65), transparent 45%),
+        linear-gradient(135deg, #4f9aff, #196ff8 55%, #6b57ff);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .8),
+        inset 0 -8px 14px -10px rgba(255, 255, 255, .6),
+        0 18px 36px -14px rgba(11, 107, 255, .8),
+        0 0 24px -4px rgba(92, 70, 255, .5);
+}
+
+.btn-danger {
+    border-radius: 999px;
+}
+
+/* 键位图内部 tab：胶囊玻璃开关 */
+.kb-tabs {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .54), rgba(255, 255, 255, .24));
+    border: 1px solid var(--lg-stroke);
+    box-shadow: inset 0 1px 2px rgba(16, 42, 86, .12), 0 10px 24px -18px rgba(16, 42, 86, .45);
+}
+
+[data-theme="dark"] .kb-tabs {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -18px rgba(0, 0, 0, .7);
+}
+
+.kb-tab[aria-selected="true"] {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .58));
+    color: var(--ink-strong);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .6), 0 8px 16px -10px rgba(16, 42, 86, .45);
+}
+
+[data-theme="dark"] .kb-tab[aria-selected="true"] {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07));
+    color: var(--ink-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 0 0 1px rgba(255, 255, 255, .2);
+}
+
+/* 页脚：一层薄玻璃 */
+.site-footer {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .16));
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border-top: 1px solid var(--lg-stroke);
+}
+
+[data-theme="dark"] .site-footer {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+}
+
+/* ============================================================
+   键位图界面优化：键帽层次 / 详情条 / 口诀区 / 零声母 / 练习键盘
+   ============================================================ */
+
+/* —— 图例（仅键位图页）：用与键位一致的微型样式说明三种标记 —— */
+#keyboard .map-panel .legend {
+    gap: 15px;
+}
+
+#keyboard .map-panel .legend span {
+    gap: 6px;
+    padding: 2px 0;
+    color: var(--ink-2);
+    font-size: .74rem;
+    font-weight: 550;
+    line-height: 1.3;
+}
+
+#keyboard .map-panel .legend i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+#keyboard .map-panel .legend .is-initial {
+    color: #6530bd;
+}
+
+[data-theme="dark"] #keyboard .map-panel .legend .is-initial {
+    color: var(--initial);
+}
+
+#keyboard .map-panel .legend .is-final {
+    background: transparent;
+    color: #0c55c6;
+    box-shadow: none;
+    font-size: .78rem;
+    letter-spacing: .01em;
+}
+
+[data-theme="dark"] #keyboard .map-panel .legend .is-final {
+    color: #3b82f6;
+}
+
+#keyboard .map-panel .legend .is-example {
+    background: transparent;
+    color: var(--map-example);
+    box-shadow: none;
+    font-family: var(--font-sans);
+    font-size: .8rem;
+}
+
+/* —— 键帽配色变量：与个性选择页（首文 / 首仓）同款的扁平纸感键帽 —— */
+#keyboard .map-panel,
+.practice-card {
+    --map-key-fill-1: var(--key-bg);
+    --map-key-fill-2: var(--key-bg-2);
+    --map-key-bg: linear-gradient(180deg, var(--map-key-fill-1), var(--map-key-fill-2));
+    --map-key-line: var(--line);
+    --map-key-edge: var(--key-edge);
+    --map-key-shadow:
+        0 2px 0 var(--map-key-edge),
+        0 6px 12px -8px rgba(40, 36, 26, .35);
+    --map-key-hover-shadow:
+        0 2px 0 var(--map-key-edge),
+        0 10px 18px -10px rgba(40, 36, 26, .48);
+    --map-letter: var(--ink-3);
+    --map-example: #964205;
+    --map-tray-bg: var(--surface-muted);
+    --map-tray-line: var(--line);
+    --map-inspector-bg: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .4));
+    --map-inspector-border: rgba(255, 255, 255, .86);
+    --map-inspector-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 16px 32px -26px rgba(16, 42, 86, .45);
+}
+
+[data-theme="dark"] #keyboard .map-panel,
+[data-theme="dark"] .practice-card {
+    /* 深色模式保留液态玻璃：石墨银半透明键面，去掉角部白色光晕以免压住左上角字母 */
+    --map-key-fill-1: rgba(126, 138, 158, .52);
+    --map-key-fill-2: rgba(52, 58, 72, .68);
+    --map-key-bg:
+        linear-gradient(160deg, rgba(128, 140, 162, .54) 0%, rgba(88, 99, 118, .52) 46%, rgba(46, 53, 67, .80) 100%);
+    --map-key-line: rgba(255, 255, 255, .28);
+    --map-key-edge: rgba(0, 0, 0, .6);
+    --map-key-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .32),
+        inset 0 0 0 1px rgba(255, 255, 255, .05),
+        inset 0 -16px 22px -18px rgba(190, 202, 220, .22),
+        0 12px 24px -14px rgba(0, 0, 0, .72),
+        0 3px 8px -3px rgba(0, 0, 0, .4);
+    --map-key-hover-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .4),
+        inset 0 0 0 1px rgba(255, 255, 255, .08),
+        0 0 0 1px color-mix(in srgb, var(--accent) 46%, transparent),
+        0 14px 24px -14px rgba(0, 0, 0, .8);
+    --map-letter: rgba(214, 224, 240, .88);
+    --map-example: #ffce7a;
+    --map-tray-bg:
+        radial-gradient(70% 60% at 16% 0%, rgba(86, 142, 236, .20), transparent 62%),
+        radial-gradient(64% 58% at 86% 100%, rgba(136, 110, 236, .14), transparent 64%),
+        linear-gradient(180deg, #283344 0%, #232d3c 55%, #1e2733 100%);
+    --map-tray-line: rgba(255, 255, 255, .10);
+    --map-inspector-bg: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03));
+    --map-inspector-border: rgba(255, 255, 255, .14);
+    --map-inspector-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 20px 38px -26px rgba(0, 0, 0, .8);
+}
+
+/* —— 键帽共同样式（键位图 + 练习键盘）：扁平纸感键帽，与首文 / 首仓键位一致 —— */
+#keyboard .map-panel .key,
+.practice-card .key {
+    justify-content: center;
+    border: 1px solid var(--map-key-line);
+    border-radius: 12px;
+    background: var(--map-key-bg);
+    box-shadow: var(--map-key-shadow);
+    transition: transform .16s var(--ease-out), box-shadow .16s var(--ease-out), border-color .16s, background .16s;
+}
+
+/* 去掉早期玻璃层留下的镜面高光伪元素，保持浅色键面干净平整 */
+#keyboard .map-panel .key::before,
+.practice-card .key::before {
+    content: none;
+}
+
+/* 深色模式：玻璃键面只保留透底渐变与细边，不再叠加镜面光晕（会盖住左上角字母） */
+[data-theme="dark"] #keyboard .map-panel .key,
+[data-theme="dark"] .practice-card .key {
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+}
+
+#keyboard .map-panel .key > span,
+.practice-card .key > span {
+    z-index: 1;
+}
+
+#keyboard .map-panel .key-letter,
+.practice-card .key-letter {
+    top: 8px;
+    left: 9px;
+    color: var(--map-letter);
+    font-size: .76rem;
+    font-weight: 650;
+    letter-spacing: .03em;
+}
+
+#keyboard .map-panel .key-initial,
+#keyboard .map-panel .key-example,
+.practice-card .key-initial,
+.practice-card .key-example {
+    top: 7px;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+#keyboard .map-panel .key-initial,
+.practice-card .key-initial {
+    padding: 0 2px;
+    background: none;
+    box-shadow: none;
+    color: var(--initial);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+#keyboard .map-panel .key-example,
+.practice-card .key-example {
+    padding: 0 1px;
+    color: var(--map-example);
+    font-family: var(--font-sans);
+    font-size: .86rem;
+    font-weight: 700;
+}
+
+#keyboard .map-panel .key-final,
+.practice-card .key-final {
+    position: relative;
+    z-index: 1;
+    gap: 0;
+    color: #0c55c6;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+}
+
+#keyboard .map-panel .key.multi .key-final,
+.practice-card .key.multi .key-final {
+    font-size: 1rem;
+}
+
+[data-theme="dark"] #keyboard .map-panel .key-final,
+[data-theme="dark"] .practice-card .key-final {
+    color: #3b82f6;
+}
+
+@media (hover: hover) {
+    #keyboard .map-panel .key:hover,
+    .practice-card .key:hover {
+        border-color: color-mix(in srgb, var(--accent) 46%, var(--map-key-line));
+        box-shadow: var(--map-key-hover-shadow);
+        transform: translateY(-2px);
+    }
+}
+
+#keyboard .map-panel .key:active,
+.practice-card .key:active {
+    transform: translateY(1px);
+}
+
+#keyboard .map-panel .key:focus-visible,
+.practice-card .key:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* —— 键位图托盘与布局 —— */
+#keyboard .map-panel .keyboard-shell {
+    border: 1px solid var(--map-tray-line);
+    border-radius: 17px;
+    padding: 18px 14px 16px;
+    background: var(--map-tray-bg);
+    box-shadow: none;
+}
+
+#keyboard .map-panel .key.is-selected {
+    z-index: 2;
+    border-color: var(--accent);
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--accent) 13%, var(--map-key-fill-1)),
+        color-mix(in srgb, var(--accent) 7%, var(--map-key-fill-2)));
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+        var(--map-key-shadow);
+}
+
+[data-theme="dark"] #keyboard .map-panel .key.is-selected {
+    border-color: color-mix(in srgb, var(--accent) 72%, #ffffff);
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--accent) 16%, rgba(134, 148, 172, .40)),
+        color-mix(in srgb, var(--accent) 8%, rgba(54, 62, 78, .68)));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .34),
+        inset 0 0 0 1px color-mix(in srgb, var(--accent) 46%, transparent),
+        0 0 0 2px color-mix(in srgb, var(--accent) 62%, transparent),
+        0 12px 22px -14px rgba(0, 0, 0, .7);
+}
+
+@media (min-width: 1101px) {
+    #keyboard .map-panel .keyboard-container {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #keyboard .map-panel .keyboard-row {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #keyboard .map-panel .key {
+        width: calc((100% - 72px) / 10);
+        height: 80px;
+        padding: 20px 6px 14px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    #keyboard .map-panel .keyboard-container {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #keyboard .map-panel .keyboard-row {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #keyboard .map-panel .key {
+        width: calc((100% - 72px) / 10);
+        height: 78px;
+        padding: 19px 6px 13px;
+    }
+}
+
+/* —— 键位详情条 —— */
+#keyboard .map-panel .key-inspector {
+    gap: 22px;
+    margin-top: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--map-inspector-border);
+    border-radius: 18px;
+    background: var(--map-inspector-bg);
+    box-shadow: var(--map-inspector-shadow);
+}
+
+#keyboard .map-panel .inspector-key {
+    width: 58px;
+    height: 58px;
+    border: 1px solid var(--map-key-line);
+    border-radius: 12px;
+    background: var(--map-key-bg);
+    box-shadow: var(--map-key-shadow);
+    color: var(--ink-strong);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.inspector-facts {
+    gap: 26px;
+}
+
+.inspector-fact span {
+    margin-bottom: 4px;
+    color: var(--ink-3);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.inspector-fact strong {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.inspector-fact strong.is-example {
+    font-family: var(--font-sans);
+}
+
+#keyboard .map-panel .inspector-fact strong.is-example {
+    color: var(--map-example);
+}
+
+#keyboard .map-panel .inspector-fact strong.is-final {
+    color: #0c55c6;
+}
+
+[data-theme="dark"] #keyboard .map-panel .inspector-fact strong.is-final {
+    color: #3b82f6;
+}
+
+.inspector-fact strong.is-empty,
+#keyboard .map-panel .inspector-fact strong.is-example.is-empty {
+    color: var(--ink-3);
+    font-weight: 500;
+    opacity: .8;
+}
+
+.inspector-hint {
+    max-width: 26em;
+    color: var(--ink-2);
+    font-size: .78rem;
+}
+
+/* —— 记忆口诀区：标签胶囊 + 统一左对齐 —— */
+.mnemonic-line {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 10px;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--example) 14%, transparent);
+    border-radius: 14px;
+    background: linear-gradient(160deg,
+        color-mix(in srgb, var(--example-soft) 82%, transparent),
+        color-mix(in srgb, var(--example-soft) 44%, transparent));
+}
+
+.mnemonic-label {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--example) 15%, transparent);
+    color: var(--example);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.mnemonic-line p {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: .95rem;
+    line-height: 1.8;
+    letter-spacing: .02em;
+}
+
+.mnemonic-line p:nth-of-type(2) {
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: .85rem;
+    line-height: 1.8;
+    letter-spacing: 0;
+}
+
+/* —— 零声母面板 —— */
+.special-panel .panel-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.special-count {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-strong);
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1;
+}
+
+[data-theme="dark"] .special-count {
+    color: var(--accent);
+}
+
+.special-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: .86rem;
+    line-height: 1.7;
+}
+
+.special-example-note {
+    margin-right: 2px;
+}
+
+.special-example-code {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-strong);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+    font-family: var(--font-mono);
+    font-size: .95rem;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .special-example-code {
+    background: rgba(90, 160, 255, .16);
+    color: #a8d0ff;
+    box-shadow: inset 0 0 0 1px rgba(90, 160, 255, .34);
+}
+
+/* —— 三个练习页的键盘：同款扁平键帽 + 作答状态 —— */
+.practice-card .key.is-target {
+    border-color: var(--accent);
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--accent) 11%, var(--map-key-fill-1)),
+        color-mix(in srgb, var(--accent) 6%, var(--map-key-fill-2)));
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+        var(--map-key-shadow);
+    animation: mapKeyBreathe 1.5s ease-in-out infinite;
+}
+
+.practice-card .key.is-correct {
+    border-color: var(--correct);
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--correct) 22%, var(--map-key-fill-1)),
+        color-mix(in srgb, var(--correct) 10%, var(--map-key-fill-2)));
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--correct) 20%, transparent),
+        0 2px 0 color-mix(in srgb, var(--correct) 46%, var(--map-key-edge)),
+        0 6px 12px -8px rgba(40, 36, 26, .35);
+    animation: keyPop .42s var(--ease-spring);
+}
+
+.practice-card .key.is-wrong {
+    border-color: var(--wrong);
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--wrong) 20%, var(--map-key-fill-1)),
+        color-mix(in srgb, var(--wrong) 9%, var(--map-key-fill-2)));
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--wrong) 18%, transparent),
+        0 2px 0 color-mix(in srgb, var(--wrong) 40%, var(--map-key-edge)),
+        0 6px 12px -8px rgba(40, 36, 26, .35);
+    animation: keyShake .4s var(--ease-out);
+}
+
+@keyframes mapKeyBreathe {
+    0%, 100% {
+        box-shadow:
+            0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent),
+            var(--map-key-shadow);
+    }
+    50% {
+        box-shadow:
+            0 0 0 5px color-mix(in srgb, var(--accent) 26%, transparent),
+            var(--map-key-shadow);
+    }
+}
+
+@media (min-width: 901px) {
+    .practice-card .keyboard-container {
+        width: 100%;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 4px 0 2px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .practice-card .keyboard-row {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .practice-card .key {
+        width: calc((100% - 72px) / 10);
+        height: 80px;
+        padding: 20px 6px 14px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .practice-card .key {
+        height: 78px;
+        padding: 19px 6px 13px;
+    }
+}
+
+/* —— 键位图页头部颜色说明 —— */
+.ink-final {
+    color: var(--final);
+    font-weight: 650;
+}
+
+[data-theme="dark"] .ink-final {
+    color: #3b82f6;
+}
+
+.ink-example {
+    color: #964205;
+    font-weight: 650;
+}
+
+[data-theme="dark"] .ink-example {
+    color: #ffce7a;
+}
+
+/* —— 「个性选择」导语强调 —— */
+.pick-lead-em {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 700;
+    line-height: 1.55;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+[data-theme="dark"] .pick-lead-em {
+    background: rgba(90, 160, 255, .16);
+    color: #a8d0ff;
+    box-shadow: inset 0 0 0 1px rgba(90, 160, 255, .3);
+}
+
+/* —— 响应式补充 —— */
+@media (min-width: 761px) and (max-width: 900px) {
+    #keyboard .map-panel .keyboard-container,
+    #keyboard .map-panel .keyboard-row {
+        width: 100%;
+    }
+
+    #keyboard .map-panel .keyboard-row {
+        gap: 8px;
+    }
+
+    #keyboard .map-panel .key {
+        width: calc((100% - 72px) / 10);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    #keyboard .map-panel .keyboard-shell {
+        padding: 10px 6px 8px;
+        border-radius: 14px;
+    }
+
+    #keyboard .map-panel .key {
+        padding: 18px 5px 12px;
+        border-radius: 11px;
+    }
+
+    .practice-card .key {
+        padding: 18px 5px 12px;
+        border-radius: 11px;
+    }
+
+    #keyboard .map-panel .key-letter,
+    .practice-card .key-letter {
+        top: 5px;
+        left: 5px;
+        font-size: .66rem;
+    }
+
+    #keyboard .map-panel .key-initial,
+    #keyboard .map-panel .key-example,
+    .practice-card .key-initial,
+    .practice-card .key-example {
+        top: 4px;
+        right: 4px;
+    }
+
+    #keyboard .map-panel .key-initial,
+    .practice-card .key-initial {
+        padding: 0 2px;
+        font-size: .7rem;
+    }
+
+    #keyboard .map-panel .key-example,
+    .practice-card .key-example {
+        padding: 0 1px;
+        font-size: .74rem;
+    }
+
+    #keyboard .map-panel .key-final,
+    .practice-card .key-final {
+        font-size: 1rem;
+    }
+
+    #keyboard .map-panel .key.multi .key-final,
+    .practice-card .key.multi .key-final {
+        font-size: .78rem;
+    }
+
+    #keyboard .map-panel .key-inspector {
+        gap: 16px;
+        padding: 14px 15px;
+    }
+
+    #keyboard .map-panel .inspector-key {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        font-size: 1.25rem;
+    }
+
+    .inspector-facts {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    .mnemonic-line {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 8px;
+    }
+
+    .mnemonic-label {
+        justify-self: start;
+    }
+
+    #keyboard .map-panel .legend {
+        gap: 12px;
+    }
+
+    #keyboard .map-panel .legend span {
+        font-size: .7rem;
+    }
+}
+
+@media (max-width: 560px) {
+    #keyboard .map-panel .key,
+    .practice-card .key {
+        padding: 16px 2px 9px;
+        border-radius: 9px;
+    }
+
+    #keyboard .map-panel .key-letter,
+    .practice-card .key-letter {
+        top: 4px;
+        left: 4px;
+        font-size: .56rem;
+    }
+
+    #keyboard .map-panel .key-initial,
+    #keyboard .map-panel .key-example,
+    .practice-card .key-initial,
+    .practice-card .key-example {
+        top: 3px;
+        right: 3px;
+    }
+
+    #keyboard .map-panel .key-initial,
+    .practice-card .key-initial {
+        padding: 0 1px;
+        font-size: .6rem;
+    }
+
+    #keyboard .map-panel .key-example,
+    .practice-card .key-example {
+        display: inline-flex;
+        padding: 0 1px;
+        font-size: .64rem;
+    }
+
+    #keyboard .map-panel .key-final,
+    .practice-card .key-final {
+        font-size: .82rem;
+    }
+
+    #keyboard .map-panel .key.multi .key-final,
+    .practice-card .key.multi .key-final {
+        font-size: .64rem;
+    }
+}
+
+@media (max-width: 360px) {
+    #keyboard .map-panel .inspector-facts {
+        flex: 1 1 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    #keyboard .map-panel .key,
+    .practice-card .key {
+        padding: 14px 1px 7px;
+    }
+
+    #keyboard .map-panel .key-letter,
+    .practice-card .key-letter {
+        top: 3px;
+        left: 3px;
+        font-size: .5rem;
+    }
+
+    #keyboard .map-panel .key-initial,
+    .practice-card .key-initial {
+        top: 2px;
+        right: 2px;
+        padding: 0 1px;
+        font-size: .52rem;
+    }
+
+    #keyboard .map-panel .key-example,
+    .practice-card .key-example {
+        display: none;
+    }
+
+    #keyboard .map-panel .key-final,
+    .practice-card .key-final {
+        font-size: .72rem;
+    }
+
+    #keyboard .map-panel .key.multi .key-final,
+    .practice-card .key.multi .key-final {
+        font-size: .56rem;
+    }
+}
+
+@media (max-width: 340px) {
+    #keyboard .map-panel .key-initial,
+    .practice-card .key-initial {
+        display: none;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -4377,6 +6381,7 @@ body.practice-focus main {
             <button type="button" class="nav-link" data-nav="shuangpin">双拼练习</button>
             <button type="button" class="nav-link" data-nav="article">文章练习</button>
             <button type="button" class="nav-link" data-nav="stats">统计</button>
+            <button type="button" class="nav-link" data-nav="picks">个性选择</button>
         </nav>
 
         <div class="header-actions">
@@ -4401,7 +6406,7 @@ body.practice-focus main {
     <div class="hero">
         <div class="hero-copy">
             <p class="kicker">两键一字 · 字根练习</p>
-            <h1 id="home-title">首道双拼<br><em>全新一代双拼,手感更丝滑！</em></h1>
+            <h1 id="home-title">首道双拼<br><em><span class="hero-em-lead">全新一代双拼,</span><span class="hero-em-chip"><span class="hero-em-hi">手感更丝滑！</span></span></em></h1>
             <p class="hero-lead">
                 以<strong>连续当量</strong>为算法核心重构键位逻辑，大幅降低生硬停顿，让<strong>词语与长句在指尖无缝衔接</strong>，为你还原拼音打字丝滑般的<strong>自然流节奏</strong>！
             </p>
@@ -4661,33 +6666,26 @@ body.practice-focus main {
             <p class="kicker">键位参考</p>
             <h2 id="keyboard-title">首道双拼键位图</h2>
             <p>
-                点击任意键位查看声母、韵母与例字。<span style="color:var(--initial)">紫色</span>为声母与示例字，
-                <span style="color:var(--final)">蓝色</span>为韵母。
+                点击任意键位查看声母、韵母与例字。<span style="color:var(--initial)">紫色</span>为声母，
+                <span class="ink-final">蓝色</span>为韵母，<span class="ink-example">橙色</span>为示例字。
             </p>
         </div>
         <div class="page-meta">
             <span class="badge neutral">33 个韵母</span>
-            <span class="key-hint"><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>6</kbd> 切换页面</span>
+            <span class="key-hint"><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>7</kbd> 切换页面</span>
         </div>
     </div>
 
-        <div class="kb-tabs" role="tablist" aria-label="键位图视图">
-            <button type="button" class="kb-tab" role="tab" id="kbTabLayoutBtn" data-tab="layout" aria-selected="true" aria-controls="kbTabLayout">键位分布</button>
-            <button type="button" class="kb-tab" role="tab" id="kbTabZeroBtn" data-tab="zero" aria-selected="false" aria-controls="kbTabZero">零声母<span class="tab-badge">12 组</span></button>
-        </div>
-
-        <div class="kb-tab-panel is-active" id="kbTabLayout" role="tabpanel" aria-labelledby="kbTabLayoutBtn">
         <div class="panel map-panel">
         <div class="panel-head">
             <div>
                 <h3>键位分布</h3>
-                <p>蓝色圆点标记的是韵母记忆重点键。悬停或点击键位可查看详情。</p>
+                <p>悬停或点击键位可查看详情。</p>
             </div>
             <div class="legend" aria-label="图例">
-                <span><i class="is-initial"></i>声母</span>
-                <span><i class="is-final"></i>韵母</span>
-                <span><i class="is-example"></i>例字</span>
-                <span><i class="is-keypoint"></i>重点键</span>
+                <span><i class="is-initial">sh</i>声母</span>
+                <span><i class="is-final">üe</i>韵母</span>
+                <span><i class="is-example">求</i>例字</span>
             </div>
         </div>
 
@@ -4721,23 +6719,22 @@ body.practice-focus main {
             <p>汉语拼音规则： j/q/x/y + üe → 去掉两点，双拼对应L键；l/n + üe → 保留两点，双拼对应B键。</p>
         </div>
     </div>
-        </div>
 
-        <div class="kb-tab-panel" id="kbTabZero" role="tabpanel" aria-labelledby="kbTabZeroBtn">
         <div class="panel special-panel">
         <div class="panel-head">
             <div>
-                <h3>零声母也是首道双拼的一部分</h3>
+                <h3>零声母也是首道双拼的一部分 <span class="special-count">12 组</span></h3>
                 <p>a、o、e 开头的音节没有声母，首道双拼为它们设置了 12 组独立双键编码。无需单独练习，遇到零声母音节时直接按对应双键输入即可。</p>
             </div>
         </div>
         <div class="special-table" id="specialTable"></div>
         <p class="special-example">
-          因SH在E键引起音节冲突,所以对如下零声母做特殊处理: 
-          <span style="color: #800080;">ei → ui; e → ue; eng → uf</span>
+          <span class="special-example-note">因SH在E键引起音节冲突,所以对如下零声母做特殊处理:</span>
+          <span class="special-example-code">ei → ui</span>
+          <span class="special-example-code">e → ue</span>
+          <span class="special-example-code">eng → uf</span>
         </p>
     </div>
-        </div>
 
 </section>
 
@@ -5009,6 +7006,24 @@ body.practice-focus main {
         <button type="button" class="btn btn-danger" id="clearStatsBtn" data-action="clear-stats">清空练习数据</button>
     </div>
 </section>
+
+<!-- 个性选择 -->
+<section id="picks" class="section" aria-labelledby="picks-title">
+    <div class="page-head">
+        <div>
+            <p class="kicker">个性选择 · 两套双拼</p>
+            <h2 id="picks-title">个性选择</h2>
+            <p><strong class="pick-lead-em">主推首道双拼</strong>之外，还提供了首文与首仓两套气质不同的双拼方案：一套经典顺手，一套致敬仓颉。键位图、零声母与实测指标一并列出，挑一套更适合你的带走。</p>
+        </div>
+        <div class="page-meta">
+            <span class="badge neutral">2 套方案</span>
+            <span class="key-hint"><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>7</kbd> 切换页面</span>
+        </div>
+    </div>
+
+    <div class="pick-overview" id="pickOverview"></div>
+    <div class="pick-details" id="pickDetails"></div>
+</section>
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
@@ -5019,6 +7034,7 @@ body.practice-focus main {
         <div class="footer-links">
             <button type="button" data-nav="keyboard">键位图</button>
             <button type="button" data-nav="shuangpin">双拼练习</button>
+            <button type="button" data-nav="picks">个性选择</button>
             <button type="button" data-open-help aria-haspopup="dialog">快捷键</button>
             <span>页面不收集个人信息</span>
         </div>
@@ -5047,8 +7063,8 @@ body.practice-focus main {
         <h2 id="helpTitle">快捷键与输入建议</h2>
         <div class="shortcut-list">
             <div class="shortcut-row">
-                <span>在六个页面间切换</span>
-                <span class="shortcut-keys"><kbd>Alt</kbd><span>+</span><kbd>1</kbd><span>…</span><kbd>6</kbd></span>
+                <span>在七个页面间切换</span>
+                <span class="shortcut-keys"><kbd>Alt</kbd><span>+</span><kbd>1</kbd><span>…</span><kbd>7</kbd></span>
             </div>
             <div class="shortcut-row">
                 <span>结束当前练习</span>
@@ -5135,6 +7151,102 @@ body.practice-focus main {
             { key: 'M', finals: ['ei'], example: '美', initial: null }
         ]
     };
+
+    /* 个性选择：两套方案（键位、零声母与当量指标均来自方案测算图） */
+    const pickSchemes = [
+        {
+            id: 'wen',
+            index: '01',
+            name: '首文双拼',
+            badge: '经典模式',
+            tagline: '经典模式，手不绊，文自通。',
+            special: {
+                a: 'AA', ai: 'AI', an: 'AN', ang: 'AF', ao: 'AO',
+                e: 'EE', ei: 'EI', en: 'EN', er: 'ER', eng: 'EF',
+                o: 'OO', ou: 'OU'
+            },
+            keys: [
+                { key: 'Q', initial: 'q', finals: ['iu'], freq: 2.11 },
+                { key: 'W', initial: 'w', finals: ['ia', 'ua'], freq: 2.61 },
+                { key: 'E', initial: null, finals: ['e'], freq: 5.72 },
+                { key: 'R', initial: 'r', finals: ['ie'], freq: 2.10 },
+                { key: 'T', initial: 't', finals: ['uan'], freq: 3.03 },
+                { key: 'Y', initial: 'y', finals: ['en'], freq: 6.45 },
+                { key: 'U', initial: 'sh', finals: ['u'], freq: 8.01 },
+                { key: 'I', initial: 'ch', finals: ['i'], freq: 9.76 },
+                { key: 'O', initial: null, finals: ['o', 'uo'], freq: 2.27 },
+                { key: 'P', initial: 'p', finals: ['iao'], freq: 1.32 },
+                { key: 'A', initial: null, finals: ['a'], freq: 2.25 },
+                { key: 'S', initial: 's', finals: ['ou'], freq: 2.38 },
+                { key: 'D', initial: 'd', finals: ['ao'], freq: 6.72 },
+                { key: 'F', initial: 'f', finals: ['eng'], freq: 2.81 },
+                { key: 'G', initial: 'g', finals: ['ing', 'uai'], freq: 4.45 },
+                { key: 'H', initial: 'h', finals: ['ong', 'iong'], freq: 4.34 },
+                { key: 'J', initial: 'j', finals: ['ang'], freq: 5.39 },
+                { key: 'K', initial: 'k', finals: ['an'], freq: 2.84 },
+                { key: 'L', initial: 'l', finals: ['ai'], freq: 4.58 },
+                { key: 'Z', initial: 'z', finals: ['un'], freq: 2.31 },
+                { key: 'X', initial: 'x', finals: ['iang', 'uang'], freq: 3.72 },
+                { key: 'C', initial: 'c', finals: ['in'], freq: 1.82 },
+                { key: 'V', initial: 'zh', finals: ['ü', 'ui'], freq: 4.35 },
+                { key: 'B', initial: 'b', finals: ['üe', 'ue'], freq: 2.67 },
+                { key: 'N', initial: 'n', finals: ['ian'], freq: 3.10 },
+                { key: 'M', initial: 'm', finals: ['ei'], freq: 2.88 }
+            ],
+            stats: {
+                single: 13.19, continuous: 13.78,
+                leftHand: 49.07, rightHand: 50.93, oneHand: 46.63, bothHands: 53.37,
+                ll: 22.38, lr: 21.18, rl: 32.19, rr: 24.25,
+                top: 43.37, home: 35.77, bottom: 20.86
+            }
+        },
+        {
+            id: 'cang',
+            index: '02',
+            name: '首仓双拼',
+            badge: '致敬仓颉',
+            tagline: '致敬仓颉，传承汉字智慧。',
+            special: {
+                a: 'AA', ai: 'AI', an: 'AN', ang: 'AY', ao: 'AO',
+                e: 'UE', ei: 'UI', en: 'UN', er: 'UR', eng: 'UF',
+                o: 'OO', ou: 'OU'
+            },
+            keys: [
+                { key: 'Q', initial: 'q', finals: ['üe'], freq: 1.63 },
+                { key: 'W', initial: 'w', finals: ['uan'], freq: 2.94 },
+                { key: 'E', initial: 'sh', finals: ['e'], freq: 9.11 },
+                { key: 'R', initial: 'r', finals: ['iu'], freq: 1.93 },
+                { key: 'T', initial: 't', finals: ['ua'], freq: 2.19 },
+                { key: 'Y', initial: 'y', finals: ['ang'], freq: 6.25 },
+                { key: 'U', initial: null, finals: ['u'], freq: 4.61 },
+                { key: 'I', initial: 'ch', finals: ['i'], freq: 9.76 },
+                { key: 'O', initial: null, finals: ['o', 'uo'], freq: 2.27 },
+                { key: 'P', initial: 'p', finals: ['iao'], freq: 1.32 },
+                { key: 'A', initial: null, finals: ['a'], freq: 2.25 },
+                { key: 'S', initial: 's', finals: ['ou'], freq: 2.38 },
+                { key: 'D', initial: 'd', finals: ['ao'], freq: 6.72 },
+                { key: 'F', initial: 'f', finals: ['eng'], freq: 2.81 },
+                { key: 'G', initial: 'g', finals: ['ing', 'uai'], freq: 4.45 },
+                { key: 'H', initial: 'h', finals: ['ai', 'ue'], freq: 4.61 },
+                { key: 'J', initial: 'j', finals: ['en', 'ia'], freq: 6.10 },
+                { key: 'K', initial: 'k', finals: ['ong', 'iong'], freq: 3.01 },
+                { key: 'L', initial: 'l', finals: ['an'], freq: 4.61 },
+                { key: 'Z', initial: 'z', finals: ['un'], freq: 2.31 },
+                { key: 'X', initial: 'x', finals: ['iang'], freq: 3.45 },
+                { key: 'C', initial: 'c', finals: ['in'], freq: 1.82 },
+                { key: 'V', initial: 'zh', finals: ['ü', 'ui'], freq: 4.35 },
+                { key: 'B', initial: 'b', finals: ['ie'], freq: 2.86 },
+                { key: 'N', initial: 'n', finals: ['ian', 'uang'], freq: 3.37 },
+                { key: 'M', initial: 'm', finals: ['ei'], freq: 2.88 }
+            ],
+            stats: {
+                single: 12.98, continuous: 13.70,
+                leftHand: 51.22, rightHand: 48.78, oneHand: 42.66, bothHands: 57.34,
+                ll: 22.55, lr: 18.52, rl: 38.82, rr: 20.11,
+                top: 42.01, home: 36.94, bottom: 21.05
+            }
+        }
+    ];
 
     const pinyinSource = `
         a ai an ang ao e ei en eng er o ou
@@ -5233,10 +7345,11 @@ body.practice-focus main {
     ];
 
     const MODES = ['finals', 'shuangpin', 'article'];
-    const SECTION_ORDER = ['home', 'keyboard', 'finals', 'shuangpin', 'article', 'stats'];
+    const SECTION_ORDER = ['home', 'keyboard', 'finals', 'shuangpin', 'article', 'stats', 'picks'];
     const SECTION_TITLES = {
         home: '首道双拼',
         keyboard: '键位图',
+        picks: '个性选择',
         finals: '韵母练习',
         shuangpin: '双拼练习',
         article: '文章练习',
@@ -5450,6 +7563,198 @@ body.practice-focus main {
         container.appendChild(fragment);
     }
 
+    /* ============================================================
+       渲染个性选择（首文双拼 / 首仓双拼）
+       ============================================================ */
+
+    function pickHeatTier(freq) {
+        if (freq < 2.5) return 0;
+        if (freq < 4) return 1;
+        if (freq < 5.5) return 2;
+        if (freq < 7.2) return 3;
+        return 4;
+    }
+
+    function pickKeyHtml(item) {
+        const tier = pickHeatTier(item.freq);
+        const finals = item.finals.map((final) => `<span>${final}</span>`).join('');
+        const initial = item.initial ? `<span class="pk-initial">${item.initial}</span>` : '';
+        const labelParts = [`${item.key} 键`];
+        if (item.initial) labelParts.push(`声母 ${item.initial}`);
+        labelParts.push(`韵母 ${item.finals.join('、')}`);
+        labelParts.push(`击键频率 ${item.freq.toFixed(2)}%`);
+        return `<div class="pk-key" data-heat="${tier}" title="${labelParts.join('，')}">
+            <span class="pk-letter">${item.key}</span>
+            ${initial}
+            <span class="pk-finals">${finals}</span>
+            <span class="pk-freq">${item.freq.toFixed(2)}%</span>
+        </div>`;
+    }
+
+    function pickBoardHtml(scheme) {
+        const byKey = new Map(scheme.keys.map((item) => [item.key, item]));
+        return KEY_ROWS.map((row) => {
+            const cells = row.map((letter) => pickKeyHtml(byKey.get(letter))).join('');
+            return `<div class="pk-row">${cells}</div>`;
+        }).join('');
+    }
+
+    function pickZeroGroupsHtml(scheme) {
+        const groups = [
+            { key: 'a', label: 'a 组' },
+            { key: 'e', label: 'e 组' },
+            { key: 'o', label: 'o 组' }
+        ];
+        const rows = groups.map((group) => {
+            const items = Object.entries(scheme.special)
+                .filter(([pinyin]) => pinyin.charAt(0) === group.key)
+                .map(([pinyin, code]) => `<span class="pick-zero-item"><b class="pick-zero-pinyin">${pinyin}</b><span class="pick-zero-code"><kbd>${code[0]}</kbd><kbd>${code[1]}</kbd></span></span>`)
+                .join('');
+            return `<div class="pick-zero-row">
+                <span class="pick-zero-label">${group.label}</span>
+                <div class="pick-zero-items">${items}</div>
+            </div>`;
+        }).join('');
+        return `<div class="pick-zero-groups">${rows}</div>`;
+    }
+
+    function pickCardHtml(scheme) {
+        const s = scheme.stats;
+        return `
+        <article class="pick-card pick-scheme--${scheme.id}">
+            <div class="pick-card-top">
+                <span class="pick-badge">${scheme.badge}</span>
+                <span class="pick-no">方案 ${scheme.index}</span>
+            </div>
+            <h3>${scheme.name}</h3>
+            <p class="pick-tagline">${scheme.tagline}</p>
+            <dl class="pick-keynums">
+                <div>
+                    <dt>单字当量</dt>
+                    <dd><strong>${s.single.toFixed(2)}</strong><span>/ 10</span></dd>
+                </div>
+                <div>
+                    <dt>连续当量</dt>
+                    <dd><strong>${s.continuous.toFixed(2)}</strong><span>/ 10</span></dd>
+                </div>
+                <div class="is-highlight">
+                    <dt>左右互击率（双手）</dt>
+                    <dd><strong>${s.bothHands.toFixed(2)}</strong><small>%</small></dd>
+                </div>
+            </dl>
+            <button type="button" class="pick-jump" data-scroll-to="pick-${scheme.id}">
+                查看键位图与零声母
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+        </article>`;
+    }
+
+    function pickSchemeHtml(scheme) {
+        const s = scheme.stats;
+        return `
+        <article class="pick-scheme pick-scheme--${scheme.id}" id="pick-${scheme.id}" aria-labelledby="pick-${scheme.id}-title">
+            <header class="pick-scheme-head">
+                <div>
+                    <p class="kicker">方案 ${scheme.index} · ${scheme.badge}</p>
+                    <h3 id="pick-${scheme.id}-title">${scheme.name}</h3>
+                    <p class="pick-tagline">${scheme.tagline}</p>
+                </div>
+                <div class="pick-scheme-tags">
+                    <span class="badge neutral">23 个声母</span>
+                    <span class="badge neutral">33 个韵母</span>
+                    <span class="badge neutral">12 组零声母</span>
+                </div>
+            </header>
+
+            <div class="panel pick-map-panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>键位图</h3>
+                        <p>右上角<span class="pick-ink-initial">紫色</span>为声母，中间<span class="pick-ink-final">蓝色</span>为韵母，底部为击键频率；底色越暖，说明该键越常按。</p>
+                    </div>
+                    <div class="legend" aria-label="图例">
+                        <span><i class="is-initial"></i>声母</span>
+                        <span><i class="is-final"></i>韵母</span>
+                        <span><i class="pick-legend-heat"></i>击键频率</span>
+                    </div>
+                </div>
+                <div class="keyboard-shell pk-shell">
+                    <div class="pk-board" role="img" aria-label="${scheme.name}键位图：${scheme.tagline}">${pickBoardHtml(scheme)}</div>
+                </div>
+                <p class="pk-scroll-hint">左右滑动可查看完整键位图</p>
+            </div>
+
+            <div class="pick-lower">
+                <div class="panel pick-zero-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>零声母 · 12 组</h3>
+                            <p>a、o、e 开头的音节没有声母，遇到时直接按对应的两个键。</p>
+                        </div>
+                    </div>
+                    ${pickZeroGroupsHtml(scheme)}
+                </div>
+
+                <div class="panel pick-metric-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>当量与击键分布</h3>
+                        </div>
+                    </div>
+                    <dl class="pick-metric-hero">
+                        <div>
+                            <dt>单字当量</dt>
+                            <dd><strong>${s.single.toFixed(2)}</strong><span>/ 10</span></dd>
+                        </div>
+                        <div>
+                            <dt>连续当量</dt>
+                            <dd><strong>${s.continuous.toFixed(2)}</strong><span>/ 10</span></dd>
+                        </div>
+                        <div class="is-highlight">
+                            <dt>左右互击率（双手）</dt>
+                            <dd><strong>${s.bothHands.toFixed(2)}</strong><small>%</small></dd>
+                        </div>
+                    </dl>
+                    <div class="pick-breakdown">
+                        <div class="pick-break-row">
+                            <span class="pick-break-title">手别</span>
+                            <div class="pick-chips">
+                                <span class="pick-chip">左手 <b>${s.leftHand.toFixed(2)}%</b></span>
+                                <span class="pick-chip">右手 <b>${s.rightHand.toFixed(2)}%</b></span>
+                                <span class="pick-chip">单手 <b>${s.oneHand.toFixed(2)}%</b></span>
+                                <span class="pick-chip is-on">双手 <b>${s.bothHands.toFixed(2)}%</b></span>
+                            </div>
+                        </div>
+                        <div class="pick-break-row">
+                            <span class="pick-break-title">互击</span>
+                            <div class="pick-chips">
+                                <span class="pick-chip">左左 <b>${s.ll.toFixed(2)}%</b></span>
+                                <span class="pick-chip">左右 <b>${s.lr.toFixed(2)}%</b></span>
+                                <span class="pick-chip">右左 <b>${s.rl.toFixed(2)}%</b></span>
+                                <span class="pick-chip">右右 <b>${s.rr.toFixed(2)}%</b></span>
+                            </div>
+                        </div>
+                        <div class="pick-break-row">
+                            <span class="pick-break-title">键行</span>
+                            <div class="pick-chips">
+                                <span class="pick-chip">上排 <b>${s.top.toFixed(2)}%</b></span>
+                                <span class="pick-chip">中排 <b>${s.home.toFixed(2)}%</b></span>
+                                <span class="pick-chip">下排 <b>${s.bottom.toFixed(2)}%</b></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>`;
+    }
+
+    function renderPickSchemes() {
+        const overview = $('#pickOverview');
+        const details = $('#pickDetails');
+        if (overview) overview.innerHTML = pickSchemes.map(pickCardHtml).join('');
+        if (details) details.innerHTML = pickSchemes.map(pickSchemeHtml).join('');
+    }
+
     function keyAriaLabel(keyData) {
         const parts = [`${keyData.key} 键`];
         if (keyData.initial) parts.push(`声母 ${keyData.initial}`);
@@ -5475,7 +7780,6 @@ body.practice-focus main {
                 const key = document.createElement('button');
                 key.type = 'button';
                 key.className = 'key'
-                    + (keyData.highlight ? ' is-keypoint' : '')
                     + (keyData.initial ? ' has-initial' : '')
                     + (keyData.finals && keyData.finals.length > 1 ? ' multi' : '');
                 key.dataset.key = letter;
@@ -5510,14 +7814,19 @@ body.practice-focus main {
         });
 
         $('#inspectorKey').textContent = letter;
-        $('#inspectorFinals').textContent = keyData.finals && keyData.finals.length ? keyData.finals.join(' / ') : '—';
-        $('#inspectorInitial').textContent = keyData.initial || '—';
-        $('#inspectorExample').textContent = keyData.example || '—';
+        const facts = [
+            ['#inspectorFinals', keyData.finals && keyData.finals.length ? keyData.finals.join(' / ') : '—'],
+            ['#inspectorInitial', keyData.initial || '—'],
+            ['#inspectorExample', keyData.example || '—']
+        ];
+        facts.forEach(([selector, value]) => {
+            const node = $(selector);
+            node.textContent = value;
+            node.classList.toggle('is-empty', value === '—');
+        });
 
         let hint = '点击其他键位，继续查看它承担的声母与韵母。';
-        if (keyData.highlight) {
-            hint = '重点韵母键。可以结合例字和记忆口诀一起记：美尊、红票样、娃想团。';
-        } else if (keyData.initial && keyData.finals) {
+        if (keyData.initial && keyData.finals) {
             hint = '这个键同时承担声母和韵母，练习时注意根据前一个键判断当前角色。';
         } else if (keyData.initial) {
             hint = '这个键在这里主要承担声母功能。';
@@ -6512,6 +8821,13 @@ body.practice-focus main {
             return;
         }
 
+        const scrollTarget = event.target.closest('[data-scroll-to]');
+        if (scrollTarget) {
+            const target = document.getElementById(scrollTarget.dataset.scrollTo);
+            if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            return;
+        }
+
         if (event.target.closest('[data-open-help]')) {
             openHelp();
             return;
@@ -6578,7 +8894,7 @@ body.practice-focus main {
             return;
         }
 
-        if (event.altKey && !event.ctrlKey && !event.metaKey && /^Digit[1-6]$/.test(event.code)) {
+        if (event.altKey && !event.ctrlKey && !event.metaKey && /^Digit[1-7]$/.test(event.code)) {
             event.preventDefault();
             switchSection(SECTION_ORDER[Number(event.code.slice(5)) - 1]);
             return;
@@ -6639,6 +8955,7 @@ body.practice-focus main {
 
     function init() {
         renderSpecialTable();
+        renderPickSchemes();
         initKeyboardTabs();
         renderKeyboard('keyboardDisplay', 'map');
         renderKeyboard('fKeyboard', 'finals');
