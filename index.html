@@ -10,7 +10,7 @@
 <meta property="og:title" content="首道双拼 · 当量更低，手感更好">
 <meta property="og:description" content="连续当量 13.70，参评方案最低；左右互击率 56.72%。从键位图到整篇文章，练出更轻快的双拼手感。">
 <meta property="og:site_name" content="首道双拼">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322271f'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f3f0e8' font-family='serif'%3E%E9%81%93%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23061733'/%3E%3Cg fill='none' stroke='%23fbfef9' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M9.4 22.4V12.8Q9.4 10.1 12.1 10.1H21.2'/%3E%3Cpath d='M54.6 22.4V12.8Q54.6 10.1 51.9 10.1H42.8'/%3E%3Cpath d='M9.4 41.6V51.2Q9.4 53.9 12.1 53.9H21.2'/%3E%3Cpath d='M54.6 41.6V51.2Q54.6 53.9 51.9 53.9H42.8'/%3E%3Cpath d='M32 22V42'/%3E%3C/g%3E%3C/svg%3E">
 <title>首道双拼 · 字根练习</title>
 <script>
 (function () {
@@ -374,18 +374,102 @@ kbd {
 }
 
 .brand-mark {
+    position: relative;
     width: 38px;
     height: 38px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    background: var(--ink);
-    color: var(--bg);
+    flex-shrink: 0;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px -5px rgba(5, 23, 51, .45);
+}
+
+.brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.brand-tip {
+    position: absolute;
+    top: calc(100% + 11px);
+    left: 0;
+    z-index: 90;
+    width: max-content;
+    max-width: min(330px, calc(100vw - 34px));
+    padding: 13px 16px 14px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+    background: color-mix(in srgb, var(--surface) 94%, #fff);
+    color: var(--ink-2);
     font-family: var(--font-serif);
-    font-size: 1.18rem;
-    font-weight: 700;
-    line-height: 1;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .2) inset, 0 6px 16px -10px rgba(0, 0, 0, .6);
+    font-size: .78rem;
+    line-height: 1.85;
+    letter-spacing: .02em;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 18px 42px -24px rgba(6, 23, 51, .42), 0 3px 10px -6px rgba(6, 23, 51, .18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+
+.brand-tip::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 14px;
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    border-left: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+    background: inherit;
+}
+
+/* 中文破折号「——」连成不断开的一条长线，同时保留原字符供复制与朗读 */
+.tip-dash-wrap {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    letter-spacing: 0;
+}
+
+.tip-dash-text {
+    color: transparent;
+}
+
+.tip-dash-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 52%;
+    height: 1px;
+    background: currentColor;
+    transform: translateY(-50%);
+}
+
+.brand-mark:hover .brand-tip,
+.brand:focus-visible .brand-tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.footer-brand .brand-tip {
+    top: auto;
+    bottom: calc(100% + 11px);
+}
+
+.footer-brand .brand-tip::before {
+    top: auto;
+    bottom: -5px;
+    border: 0;
+    border-right: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
 }
 
 .brand-copy {
@@ -2981,8 +3065,6 @@ main:focus {
 .footer-brand .brand-mark {
     width: 28px;
     height: 28px;
-    border-radius: 7px;
-    font-size: .88rem;
 }
 
 .footer-links {
@@ -4416,8 +4498,6 @@ dialog::backdrop {
     .brand-mark {
         width: 35px;
         height: 35px;
-        border-radius: 9px;
-        font-size: 1.05rem;
     }
 
     .brand-copy strong {
@@ -5000,13 +5080,6 @@ body::before {
     color: transparent;
 }
 
-/* 品牌标识：渐变 + 辉光 */
-.brand-mark {
-    background: linear-gradient(145deg, var(--accent-strong), var(--accent));
-    color: #fff;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 10px 24px -10px color-mix(in srgb, var(--accent) 78%, transparent);
-}
-
 /* 顶栏导航：轻微辉光 */
 .main-nav {
     box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--accent) 55%, transparent);
@@ -5301,18 +5374,8 @@ body.practice-focus main { filter: none; }
     box-shadow: 0 18px 40px -30px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(255, 255, 255, .06);
 }
 
-.brand-mark {
-    border-radius: 12px;
-    background:
-        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .88), transparent 44%),
-        linear-gradient(145deg, #5fc0ff, #2f7cff 52%, #8a5bff);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .82), 0 10px 20px -10px rgba(47, 124, 255, .8);
-}
-
 [data-theme="dark"] .brand-mark {
-    background:
-        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .7), transparent 44%),
-        linear-gradient(145deg, #3b7fe0, #1e52c8 52%, #5a3bd0);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 3px 12px -4px rgba(0, 0, 0, .5);
 }
 
 .main-nav {
@@ -6362,12 +6425,25 @@ body.practice-focus main { filter: none; }
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M3 12l4.5-6h12A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-12z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="brand-icon" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="11" fill="#061733"/>
+        <g fill="none" stroke="#fbfef9" stroke-width="3.4" stroke-linecap="round">
+            <path d="M9.4 22.4V12.8Q9.4 10.1 12.1 10.1H21.2"/>
+            <path d="M54.6 22.4V12.8Q54.6 10.1 51.9 10.1H42.8"/>
+            <path d="M9.4 41.6V51.2Q9.4 53.9 12.1 53.9H21.2"/>
+            <path d="M54.6 41.6V51.2Q54.6 53.9 51.9 53.9H42.8"/>
+            <path d="M32 22V42"/>
+        </g>
+    </symbol>
 </svg>
 
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="#home" data-nav="home" aria-label="首道双拼，返回首页">
-            <span class="brand-mark" aria-hidden="true">道</span>
+            <span class="brand-mark">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brand-icon"/></svg>
+                <span class="brand-tip" role="tooltip">首道之「道」源自《道德经》<span class="tip-dash-wrap"><span class="tip-dash-text">——</span></span>道生一，四角立界而无形，一竖亦为笔，留白为用：形从道出，用从无生，打字即落笔。</span>
+            </span>
             <span class="brand-copy">
                 <strong>首道双拼</strong>
                 <span>字根练习</span>
@@ -7028,7 +7104,10 @@ body.practice-focus main { filter: none; }
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
-            <span class="brand-mark" aria-hidden="true">道</span>
+            <span class="brand-mark">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brand-icon"/></svg>
+                <span class="brand-tip" role="tooltip">首道之「道」源自《道德经》<span class="tip-dash-wrap"><span class="tip-dash-text">——</span></span>道生一，四角立界而无形，一竖亦为笔，留白为用：形从道出，用从无生，打字即落笔。</span>
+            </span>
             <span>首道双拼字根练习 · 本地运行</span>
         </div>
         <div class="footer-links">
